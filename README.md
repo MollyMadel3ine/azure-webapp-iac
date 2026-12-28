@@ -97,7 +97,7 @@ An optional hardened front door, switched on and off per session through the pip
 
 ### The tfsec finding, start to finish
 
-The security scan initially flagged the SQL server for missing audit configuration (`azure-database-enable-audit`, medium). Rather than bolting on a placeholder storage account, the finding was **deferred with an annotated inline ignore** explaining that audit logging belonged in the observability phase's Log Analytics workspace. When that phase landed, auditing was pointed at the workspace, the annotation was deleted, and the pipeline verified the closure. Detection → documented deferral → architectural resolution, all visible in commit history.
+The security scan initially flagged the SQL server for missing audit configuration (`azure-database-enable-audit`, medium). Rather than bolting on a placeholder storage account, the finding was **deferred with an annotated inline ignore** explaining that audit logging belonged in the observability phase's Log Analytics workspace. When that phase landed, auditing was pointed at the workspace, and the annotation stays because tfsec cannot match an auditing policy to a server in another module. Detection → documented deferral → architectural resolution, all visible in commit history.
 
 ## Repository structure
 

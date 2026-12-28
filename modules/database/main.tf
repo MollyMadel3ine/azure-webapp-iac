@@ -23,8 +23,9 @@ resource "random_password" "sql_admin" {
 }
 
 # ---------------- SQL Server ----------------
-
-
+# Auditing is enabled in modules/monitoring (Log Analytics).
+# tfsec cannot match that policy to this server across modules.
+#tfsec:ignore:azure-database-enable-audit
 resource "azurerm_mssql_server" "this" {
   name                         = "${var.project_name}-sql"
   resource_group_name          = var.resource_group_name
