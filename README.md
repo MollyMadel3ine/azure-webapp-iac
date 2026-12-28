@@ -131,7 +131,7 @@ Each module keeps the same small contract: inputs in `variables.tf`, outputs in 
 
 **Pinned tool versions, direct downloads.** Hosted build agents ship without Terraform, and tfsec's "install latest" script depends on a GitHub API call that rate-limits on shared agent IPs (observed failure, not hypothetical). The pipeline downloads pinned versions of both tools directly from release URLs — no API lookups, no image assumptions, reproducible runs.
 
-**Security findings are triaged, not silenced.** tfsec runs at full sensitivity — any finding fails the build. The one finding this project produced was deferred with a reasoned annotation and later closed architecturally (see above); the gate never had its sensitivity lowered.
+**Security findings are triaged, not silenced.** tfsec runs at full sensitivity, and any finding without a documented exception fails the build. Each ignore rule has its reason written beside it in the code.
 
 **Defense in depth on the data tier.** Disabling public network access and restricting the NSG are independent controls — either alone blocks internet access to the database. Verified both directions: a connection attempt from the internet times out, while the app's health check succeeds in ~20–70 ms.
 
@@ -149,7 +149,7 @@ Each module keeps the same small contract: inputs in `variables.tf`, outputs in 
 
 **NSG source is the web subnet CIDR, not `VirtualNetwork`.** The built-in `VirtualNetwork` tag would let any future resource in the VNet reach the database. Scoping to `10.0.1.0/24` means only the web tier qualifies.
 
-**No port 80 on the web tier.** `https_only` is enforced on the app and the NSG admits only 443 — no plaintext anywhere.
+**HTTPS only on the app.** `https_only` redirects HTTP to HTTPS. App service access restrictions control inbound traffic since inbound NSG rules don't apply to an app that uses VNet integration.
 
 **Modules over one big file.** Each phase plugged into the outputs of existing modules instead of modifying them. If the root `main.tf` ever accumulates resources beyond the resource group, something belongs in a module.
 
