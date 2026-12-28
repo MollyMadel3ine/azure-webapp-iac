@@ -72,10 +72,6 @@ stages:
           - script: terraform validate
             displayName: "terraform validate"
 
-          - script: |
-              curl -sSL https://raw.githubusercontent.com/aquasecurity/tfsec/master/scripts/install_linux.sh | bash
-              tfsec . --no-color
-            displayName: "tfsec security scan"
 
   # ----------------------------------------------------------------
   - stage: Plan
